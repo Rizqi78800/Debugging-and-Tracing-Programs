@@ -1,0 +1,22 @@
+def hitung_total(daftar_halaman):
+    # Validasi: data kosong atau ada nilai bukan bilangan bulat positif
+    if len(daftar_halaman) == 0:
+        print("Data kosong. Total tidak dihitung.")
+        return None
+    for h in daftar_halaman:
+        if not isinstance(h, int) or h <= 0:
+            print("Data tidak valid:", h, "- total tidak dihitung.")
+            return None
+
+    total = 0
+    for halaman in daftar_halaman:   # perbaikan 1: semua elemen diproses
+        biaya = halaman * 500        # perbaikan 2: dikali, bukan ditambah
+        print("Biaya:", biaya)
+        total = total + biaya
+    return total
+
+
+halaman = [10, 20, 15]               # ganti isi list ini untuk menguji kasus lain
+total = hitung_total(halaman)
+if total is not None:
+    print("Total:", total)
