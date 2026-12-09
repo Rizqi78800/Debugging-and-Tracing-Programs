@@ -1,10 +1,10 @@
 def hitung_total(daftar_halaman):
     # Validasi: data kosong atau ada nilai bukan bilangan bulat positif
-    if len(daftar_halaman) == 0:
-        print("Data kosong. Total tidak dihitung.")
+    if not isinstance(daftar_halaman, (list, tuple)) or len(daftar_halaman) == 0: # perbaikan 3: cek tipe data list/tuple
+        print("Data kosong atau bukan list. Total tidak dihitung.")
         return None
     for h in daftar_halaman:
-        if not isinstance(h, int) or h <= 0:
+        if isinstance(h, bool) or not isinstance(h, int) or h <= 0: # perbaikan 4: tolak nilai boolean
             print("Data tidak valid:", h, "- total tidak dihitung.")
             return None
 
