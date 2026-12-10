@@ -13,13 +13,13 @@ Aturan kasus:
 | File | Keterangan |
 |---|---|
 | `kode_awal.py` | Kode soal yang sengaja mengandung kesalahan |
-| `kode_perbaikan.py` | Kode perbaikan (ganti isi list `halaman` untuk uji kasus lain) |
+| `kode_perbaikan.py` | Kode perbaikan (menjalankan seluruh kasus uji 1-7 secara otomatis) |
 
 ## Cara Menjalankan
 Butuh Python 3.
 ```bash
 python3 kode_awal.py        # melihat gejala error
-python3 kode_perbaikan.py   # menjalankan kode perbaikan
+python3 kode_perbaikan.py   # menjalankan kode perbaikan untuk semua kasus uji
 ```
 
 ## Daftar Kesalahan pada Kode Awal
@@ -66,7 +66,7 @@ ZeroDivisionError: division by zero
 | 4 | Nol | `[10, 0, 15]` | Pesan tidak valid | 510, 500; Total 1010 | GAGAL | Pesan "Data tidak valid: 0" | LULUS |
 | 5 | Negatif | `[10, -5, 15]` | Pesan tidak valid | 510, 495; Total 1005 | GAGAL | Pesan "Data tidak valid: -5" | LULUS |
 | 6 | Desimal | `[10, 2.5, 15]` | Pesan tidak valid | 510, 502.5; Total 1012.5 | GAGAL | Pesan "Data tidak valid: 2.5" | LULUS |
-| 7 | Teks | `[10, "dua", 15]` | Pesan tidak valid | 510 lalu `TypeError` | GAGAL | Pesan "Data tidak valid: 'dua'" | LULUS |
+| 7 | Teks | `[10, "dua", 15]` | Pesan tidak valid | 510 lalu `TypeError` | GAGAL | Pesan "Data tidak valid: dua" | LULUS |
 
 ## Kesimpulan
 Kode awal punya 3 kesalahan logika (off-by-one, operator `+`, tanpa validasi) dan 1 kesalahan runtime (`ZeroDivisionError`). Setelah diperbaiki, seluruh kasus uji lulus sesuai aturan kasus.

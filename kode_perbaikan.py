@@ -16,7 +16,19 @@ def hitung_total(daftar_halaman):
     return total
 
 
-halaman = [10, 20, 15]               # ganti isi list ini untuk menguji kasus lain
-total = hitung_total(halaman)
-if total is not None:
-    print("Total:", total)
+daftar_kasus = [
+    ("1 (Normal)", [10, 20, 15]),
+    ("2 (Satu elemen)", [7]),
+    ("3 (Kosong)", []),
+    ("4 (Nol)", [10, 0, 15]),
+    ("5 (Negatif)", [10, -5, 15]),
+    ("6 (Desimal)", [10, 2.5, 15]),
+    ("7 (Teks)", [10, "dua", 15]),
+]
+
+for nama_kasus, halaman in daftar_kasus:
+    print("Kasus", nama_kasus, "| Input:", halaman)
+    total = hitung_total(halaman)
+    if total is not None:
+        print("Total:", total)
+    print()
